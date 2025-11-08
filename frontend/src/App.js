@@ -95,18 +95,20 @@ function App() {
                 console.log('🎬 [VideoExport] Recording completed, creating video blob...');
                 const blob = new Blob(chunks, { type: 'video/webm' });
                 const url = URL.createObjectURL(blob);
-
-                // Trigger automatic download
+                
                 const a = document.createElement('a');
                 a.style.display = 'none';
                 a.href = url;
                 a.download = `hologram_${Date.now()}.webm`;
                 document.body.appendChild(a);
                 a.click();
-                window.URL.revokeObjectURL(url);
-                document.body.removeChild(a);
-
-                console.log('✅ [VideoExport] Hologram video downloaded successfully!');
+                
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+                
+                console.log('✅ Video downloaded:', a.download);
                 setIsRecording(false);
                 setRecordingProgress(0);
                 
